@@ -270,9 +270,10 @@ The following parameters are available for both command-line and Python executio
 Mutation type used for the analysis. Supported values are `SBS`, `DBS`, and `ID`.  
 Example: `SBS`
 
-**`base_model_dir` / `--base_model_dir`**
-Path to the directory containing pretrained or retrained AMuSA models.
-If omitted, AMuSA uses the pretrained models bundled with the package.
+**`base_model_dir` / `--base_model_dir`**  
+Path to the directory containing pretrained or retrained AMuSA models.  
+If omitted, AMuSA uses the default pretrained models bundled with the package.  
+Example: `models/`
 
 **`mutation_file` / `--mutation_file`**  
 Path to the mutation count matrix used for mutational signature assignment.  
