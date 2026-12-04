@@ -58,7 +58,6 @@ python -m AMuSA.main \
   --type SBS \
   --mutation_file data/example_catalog.csv \
   --signature_file data/ground.truth.syn.sigs.SBS96.csv \
-  --type SBS \
   --output_dir result \
   
 ```
@@ -68,7 +67,7 @@ python -m AMuSA.main \
 
 ## Mutation Count Matrix
 
-AMuSA requires a mutation count matrix as input. Each row corresponds to a mutation context and each column corresponds to a sample.
+The input mutation count matrix should be provided as a CSV file with mutation-context labels in the first column and unique sample identifiers in the header. All mutation counts should be non-negative integers without missing values. The mutation-context labels and their order should match those of the reference signature matrix and the corresponding pretrained model.
 
 **Example count matrix:**
 
@@ -101,7 +100,7 @@ AMuSA uses reference mutational signatures for signature assignment. Reference s
 
 ## Reference Signature Matrix
 
-AMuSA uses the reference mutational signatures included in the corresponding pretrained model for signature assignment. For SBS, DBS, and ID analyses, only signatures that were used during AMuSA model training can be applied.
+AMuSA supports reference signature sets compatible with the selected mutation type and mutation contexts. Signatures not included during model training can be considered as additional candidates during the refinement stage. However, retraining is recommended when new signatures are introduced or reference signature profiles are updated to improve assignment performance.
 
 Each signature column represents a probability distribution across mutation contexts and should sum to approximately 1.
 
@@ -126,8 +125,6 @@ Each signature column represents a probability distribution across mutation cont
 - CUDA 12.4 (recommended for GPU acceleration)
 - PyTorch >= 2.5.1
 
-GPU acceleration is recommended for model training and large-scale analyses. CPU-only execution is supported but may be slower.
-
 ## Core Python Dependencies
 
 ```text
@@ -140,17 +137,37 @@ seaborn==0.13.2
 
 ## Installation
 
-Clone the AMuSA repository and enter the project directory:
+Clone the repository
 
 ```bash
 git clone git@github.com:Yangying400/AMuSA.git
 cd AMuSA
 ```
+Create a Python environment
 
-Install the listed Python dependencies:
+```bash
+conda create -n AMuSA python=3.12.2 -y
+conda activate AMuSA
+```
+Install PyTorch (CPU version)
+
+```bash
+pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+```
+Install core dependencies
 
 ```bash
 pip install numpy==1.26.4 pandas==2.2.3 scikit-learn==1.5.2 matplotlib==3.10.0 seaborn==0.13.2
+```
+Install AMuSA
+
+```bash
+pip install -e .
+```
+Verify the installation
+
+```bash
+python -m AMuSA.main --help
 ```
 
 # Signature Assignment Analysis
@@ -167,7 +184,7 @@ Samples with suboptimal reconstruction are further evaluated through the refinem
 
 ## Optional: Training New Models
 
-Run this step only when a new model needs to be trained. If pretrained AMuSA models are available, this step can be skipped and the main AMuSA pipeline can be run directly.
+The training mutation matrix should follow the same format as the input mutation count matrix. The corresponding exposure matrix should contain signature names as rows and sample identifiers as columns. Sample identifiers should match those in the corresponding mutation count matrix, and exposure values should represent non-negative signature contributions. The reference signature matrix should contain the signatures intended for model training.
 
 ```bash
 python -m AMuSA.optimize_parameters \
@@ -252,6 +269,10 @@ The following parameters are available for both command-line and Python executio
 **`model_type` / `--type`**  
 Mutation type used for the analysis. Supported values are `SBS`, `DBS`, and `ID`.  
 Example: `SBS`
+
+**`base_model_dir` / `--base_model_dir`**
+Path to the directory containing pretrained or retrained AMuSA models.
+If omitted, AMuSA uses the pretrained models bundled with the package.
 
 **`mutation_file` / `--mutation_file`**  
 Path to the mutation count matrix used for mutational signature assignment.  
