@@ -10,6 +10,21 @@ AMuSA first extracts informative features from mutational profiles and predicts 
 
 AMuSA supports single base substitution (SBS), doublet base substitution (DBS), and small insertion and deletion (ID) signatures. Given a mutation count matrix and a reference signature matrix, the framework outputs the predicted active signatures and their estimated exposures for each sample.
 
+## Documentation
+
+A detailed user guide is available in
+[A Protocol for Signature Assignment Analysis Using AMuSA](A%20Protocol%20for%20Signature%20Assignment%20Analysis%20Using%20AMuSA.md).
+
+The protocol provides:
+
+- Input data format specifications
+- Reference signature matrix preparation
+- Installation instructions
+- Worked examples using Bash and Python
+- Model training and retraining instructions
+- Output file descriptions
+- Visualization and interpretation of results
+
 ## Installation
 
 ---
